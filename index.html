@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FocusFlow - A simple space to plan your day and stay focused.">
+    <title>FocusFlow | Your Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="#" class="brand">focusflow<span>.</span></a>
+
+        <p class="menu-label">YOUR SPACE</p>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-page="dashboard">
+                <span>⌂</span> Overview
+            </button>
+            <button class="nav-item" data-page="tasks">
+                <span>☷</span> My tasks
+            </button>
+            <button class="nav-item" data-page="timer">
+                <span>◷</span> Focus session
+            </button>
+            <button class="nav-item" data-page="progress">
+    <span>▤</span> My progress
+</button>
+
+<button class="nav-item" data-page="calendar">
+    <span class="nav-icon">▦</span>
+    <span>Calendar</span>
+</button>
+</nav>
+
+        <div class="sidebar-bottom">
+            <p>One thing at a time.</p>
+            <button id="themeToggle" class="theme-toggle">
+                ☾ <span>Dark mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="mobile-menu">☰</button>
+
+            <div>
+                <p class="topbar-label">MY WORKSPACE</p>
+                <h2 id="pageTitle">Overview</h2>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">H</div>
+                <div>
+                    <strong>Hey, Hasim!</strong>
+                    <small>Let's get things done.</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview -->
+        <section class="page active" id="dashboardPage">
+
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <p class="welcome-label">A FRESH START</p>
+                    <h1>What's on your mind today?</h1>
+                    <p>Take it one task at a time. You've got this.</p>
+                </div>
+                
+                <div class="date-time-box">
+                    <p id="todayDate" class="welcome-date"></p>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>All tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <small>Things on your list</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Done</p>
+                    <h2 id="completedTasks">0</h2>
+                    <small>Already crossed off</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Still to do</p>
+                    <h2 id="pendingTasks">0</h2>
+                    <small>Take your time</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Progress</p>
+                    <h2 id="completionRate">0%</h2>
+                    <small>You're getting there</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Today's list</h3>
+                            <p>What you're working on</p>
+                        </div>
+                        <button class="text-button" data-go="tasks">See all</button>
+                    </div>
+
+                    <div id="dashboardTaskList" class="task-list">
+                        <p class="empty-state">Nothing here yet. Add a task when you're ready.</p>
+                    </div>
+                </div>
+
+                <div class="panel focus-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Need a little focus?</h3>
+                            <p>Put distractions aside for a while.</p>
+                        </div>
+                    </div>
+
+                    <div class="mini-timer">25:00</div>
+                    <p class="timer-description">25 minutes. Just you and your work.</p>
+
+                    <button class="primary-button" data-go="timer">
+                        Start a session
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tasks -->
+        <section class="page" id="tasksPage">
+
+            <div class="section-intro">
+                <div>
+                    <h1>My tasks</h1>
+                    <p>Get it out of your head and onto your list.</p>
+                </div>
+            </div>
+
+            
+<form id="taskForm" class="task-form">
+    <input
+        type="text"
+        id="taskInput"
+        placeholder="Add something you need to do..."
+        maxlength="100"
+        required
+    >
+
+    <select id="taskPriority">
+        <option value="Low">Low priority</option>
+        <option value="Medium" selected>Medium priority</option>
+        <option value="High">High priority</option>
+    </select>
+
+    <input
+        type="date"
+        id="taskDueDate"
+        class="task-date-input"
+        aria-label="Task due date"
+    >
+
+    <button type="submit" class="primary-button">+ Add task</button>
+</form>
+
+
+            <div class="task-filter">
+                <button class="filter-button active" data-filter="all">Everything</button>
+                <button class="filter-button" data-filter="pending">To do</button>
+                <button class="filter-button" data-filter="completed">Finished</button>
+            </div>
+
+            <div class="panel">
+                <div id="fullTaskList" class="task-list">
+                    <p class="empty-state">Your list is empty. Add your first task above.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Focus Timer -->
+        <section class="page" id="timerPage">
+
+            <div class="section-intro">
+                <h1>Focus session</h1>
+                <p>Give one thing your full attention.</p>
+            </div>
+
+            <div class="timer-panel panel">
+
+                <div class="timer-modes">
+                    <button class="mode-button active" data-minutes="25">Focus</button>
+                    <button class="mode-button" data-minutes="5">Short break</button>
+                    <button class="mode-button" data-minutes="15">Long break</button>
+                </div>
+
+                <div id="timerDisplay" class="timer-display">25:00</div>
+
+                <p id="timerStatus">Ready when you are.</p>
+
+                <div class="timer-controls">
+                    <button id="startTimer" class="primary-button">Start</button>
+                    <button id="resetTimer" class="secondary-button">Reset</button>
+                </div>
+
+                <p class="timer-tip">No rush. Just make these minutes count.</p>
+
+            </div>
+        </section>
+
+        <!-- Progress -->
+        <section class="page" id="progressPage">
+
+            <div class="section-intro">
+                <h1>My progress</h1>
+                <p>A little progress is still progress.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>All tasks</p>
+                    <h2 id="progressTotal">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Finished</p>
+                    <h2 id="progressCompleted">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Left to do</p>
+                    <h2 id="progressPending">0</h2>
+                </div>
+            </div>
+
+            <div class="panel progress-panel">
+                <h3>How far have I come?</h3>
+
+                <div class="progress-track">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+
+                <h2 id="progressPercentage">0%</h2>
+                <p id="progressMessage">Your progress will show up here as you finish tasks.</p>
+            </div>
+
+        </section>
+        <!-- CALENDAR PAGE -->
+
+<section class="page" id="calendarPage">
+
+    <div class="calendar-toolbar">
+        <div>
+            <h2>My Calendar</h2>
+            <p>Plan your days and stay on top of everything.</p>
+        </div>
+        <div class="calendar-toolbar-label">MY SCHEDULE</div>
+    </div>
+
+    <div class="calendar-layout">
+
+        <!-- LEFT: MONTHLY CALENDAR -->
+        <div class="calendar-container">
+
+            <div class="calendar-header">
+                <h3 id="calendarMonth"></h3>
+
+                <div class="calendar-controls">
+                    <button id="prevMonth" class="calendar-nav">&lt;</button>
+                    <button id="nextMonth" class="calendar-nav">&gt;</button>
+                </div>
+            </div>
+
+            <div class="calendar-weekdays">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+        </div>
+
+        <!-- RIGHT: UPCOMING TASKS -->
+        <aside class="calendar-agenda">
+
+            <h3 id="selectedDateTitle">Upcoming Events</h3>
+
+            <div id="calendarTasks"></div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+        <footer class="app-footer">
+
+<!-- Delete confirmation popup -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="confirm-modal">
+        <div class="modal-icon">!</div>
+        <h3>Delete this task?</h3>
+        <p>This task will be removed from your list. You can't undo this.</p>
+
+        <div class="modal-actions">
+            <button id="cancelDelete" class="secondary-button">
+                Keep task
+            </button>
+            <button id="confirmDelete" class="delete-confirm-button">
+                Delete task
+            </button>
+        </div>
+    </div>
+</div>
+
+            Made with care. Take it one day at a time.
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
